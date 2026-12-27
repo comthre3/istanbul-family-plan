@@ -45,19 +45,42 @@ background:#242a33;color:#c8d1dc}
 .btn{flex:1;text-align:center;text-decoration:none;background:var(--go);color:var(--goink);font-weight:650;font-size:14px;
 padding:13px 10px;border-radius:12px}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);flex:0 0 38%}
+.toolbar{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.count{font-size:12.5px;color:var(--mut)}
+.count b{color:var(--fg)}
+.toggle{margin-left:auto;background:#15181d;border:1px solid var(--line);border-radius:999px;padding:9px 13px;
+font:600 12.5px/1 -apple-system,system-ui;color:var(--mut)}
+.toggle.on{background:#2a3038;color:var(--fg)}
+.scratch{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;
+color:var(--mut);font-size:15px;line-height:1;margin:-6px -2px 0 2px}
+.scratch:active{background:#2a3038}
+.undo{display:none;width:100%;margin-top:8px;background:transparent;border:1px dashed var(--line);color:var(--mut);
+font:600 13px/1 -apple-system,system-ui;padding:12px;border-radius:12px}
+.card{transition:opacity .18s}
+.card.scratched{opacity:.45}
+.card.scratched h3{text-decoration:line-through;text-decoration-thickness:1.5px}
+.card.scratched .blurb,.card.scratched .why,.card.scratched .actions,.card.scratched .tags{display:none}
+.card.scratched .undo{display:block}
+.card.scratched .scratch{color:#63d68b;border-color:#2c6b45}
 .hidden{display:none}
 footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-height:1.5}
 </style></head><body><div class="wrap">
 <h1>Istanbul with kids</h1>
 <p class="sub">5 days · 2 adults, 6 &amp; 3 · from Mövenpick Marmara Sea · built 27 Dec 2026</p>
 
+<div class="toolbar">
+  <span class="count" id="count"></span>
+  <button class="toggle" id="hide">Hide visited</button>
+</div>
+
 <div class="seg"><button id="segA" class="on">Day plan</button><button id="segB">All places</button></div>
 
 <div id="viewA"><section class="day">
   <header class="dayhead"><div><h2>Mon 28 Dec</h2><p class="dtitle">Tema World day</p></div>
   <p class="dsub">Monday — every museum on those lists is shut today</p></header>
-  <article class="card" data-tags="new indoor outdoor day1 day4 day5">
-  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span></div>
+  <article class="card" data-id="temaworld" data-tags="new indoor outdoor day1 day4 day5">
+  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span>
+    <button class="scratch" data-scratch="temaworld" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Atakent, Küçükçekmece · free entry · 10:00–23:00 (outdoor rides from 14:00 weekdays)</p>
   <div class="tags"><span class="t t-new">New find</span><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   <p class="why">All day — Free entry, indoor ice rink and soft play for the 3-year-old, coaster and zipline from 14:00 for the 6-year-old.</p>
@@ -66,8 +89,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tema+World+Atakent+Kucukcekmece+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.temaworld.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day1 day4">
-  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span></div>
+  <button class="undo" data-scratch="temaworld">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="buzadasi" data-tags="indoor day1 day4">
+  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span>
+    <button class="scratch" data-scratch="buzadasi" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Veliefendi, Zeytinburnu · 40-min sessions, skates included</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">Optional, evening — Five minutes from the hotel — a 40-minute skate session if the 6-year-old still has legs.</p>
@@ -76,12 +101,14 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Zeytinburnu+Buz+Adasi+Veliefendi+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://buzadasi.com/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="buzadasi">&#8634; Put it back on the list</button>
 </article>
 </section><section class="day">
   <header class="dayhead"><div><h2>Tue 29 Dec</h2><p class="dtitle">Asian side, all indoors</p></div>
   <p class="dsub">One bridge crossing each way, everything under a roof</p></header>
-  <article class="card" data-tags="indoor day2">
-  <div class="top"><h3>Emaar Square — Museum of Illusions</h3><span class="drive">17 km · 18 min</span></div>
+  <article class="card" data-id="emaar" data-tags="indoor day2">
+  <div class="top"><h3>Emaar Square — Museum of Illusions</h3><span class="drive">17 km · 18 min</span>
+    <button class="scratch" data-scratch="emaar" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Ünalan, Üsküdar · mall 10:00–22:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">Late morning — Museum of Illusions + Wox Turkey, then lunch in the mall.</p>
@@ -90,8 +117,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Emaar+Square+Mall+Unalan+Uskudar+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.emaarsquaremall.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day2">
-  <div class="top"><h3>Akasya — Luna Park &amp; KidZania</h3><span class="drive">15 km · 17 min</span></div>
+  <button class="undo" data-scratch="emaar">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="akasya" data-tags="indoor day2">
+  <div class="top"><h3>Akasya — Luna Park &amp; KidZania</h3><span class="drive">15 km · 17 min</span>
+    <button class="scratch" data-scratch="akasya" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Acıbadem, Üsküdar · 2 km from Emaar Square</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">Afternoon — 2 km away: Luna Park for the little one, KidZania for the 6-year-old.</p>
@@ -100,8 +129,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Akasya+AVM+Acibadem+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor day2 day5">
-  <div class="top"><h3>Istanbul Toy Museum</h3><span class="drive">18 km · 20 min</span></div>
+  <button class="undo" data-scratch="akasya">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="oyuncak" data-tags="indoor day2 day5">
+  <div class="top"><h3>Istanbul Toy Museum</h3><span class="drive">18 km · 20 min</span>
+    <button class="scratch" data-scratch="oyuncak" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Göztepe, Kadıköy · closed Mondays · 10:00–18:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">If there&#x27;s time — Toy Museum is 4 km further east, open until 18:00.</p>
@@ -110,12 +141,14 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Oyuncak+Muzesi+Goztepe+Kadikoy" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://istanbuloyuncakmuzesi.com/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="oyuncak">&#8634; Put it back on the list</button>
 </article>
 </section><section class="day">
   <header class="dayhead"><div><h2>Wed 30 Dec</h2><p class="dtitle">Chocolate + discovery, west side</p></div>
   <p class="dsub">Two hands-on museums ten minutes apart</p></header>
-  <article class="card" data-tags="indoor day3">
-  <div class="top"><h3>Pelit Chocolate Museum</h3><span class="drive">15 km · 20 min</span></div>
+  <article class="card" data-id="pelit" data-tags="indoor day3">
+  <div class="top"><h3>Pelit Chocolate Museum</h3><span class="drive">15 km · 20 min</span>
+    <button class="scratch" data-scratch="pelit" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Koza Mah., Esenyurt · daily 10:00–17:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">10:00 opening — Chocolate sculptures of world landmarks — go early, it closes at 17:00.</p>
@@ -124,8 +157,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pelit+Cikolata+Muzesi+Esenyurt+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://pelitcikolatamuse.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day3">
-  <div class="top"><h3>Discovery Museum</h3><span class="drive">29 km · 28 min</span></div>
+  <button class="undo" data-scratch="pelit">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="discovery" data-tags="indoor day3">
+  <div class="top"><h3>Discovery Museum</h3><span class="drive">29 km · 28 min</span>
+    <button class="scratch" data-scratch="discovery" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Prestige Mall, Bahçeşehir · hands-on discovery play</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">Midday — Hands-on discovery play sized for 2–10, inside Prestige Mall.</p>
@@ -134,8 +169,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Discovery+Museum+Prestige+Mall+Bahcesehir+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor outdoor day3">
-  <div class="top"><h3>Aqua Florya &amp; Florya coast</h3><span class="drive">13.5 km · 15 min</span></div>
+  <button class="undo" data-scratch="discovery">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="aquaflorya" data-tags="indoor outdoor day3">
+  <div class="top"><h3>Aqua Florya &amp; Florya coast</h3><span class="drive">13.5 km · 15 min</span>
+    <button class="scratch" data-scratch="aquaflorya" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Florya · mall + seafront</p>
   <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   <p class="why">On the way back — Seafront mall for dinner, or the Florya coast walk if it&#x27;s dry.</p>
@@ -144,12 +181,14 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Aqua+Florya+AVM+Bakirkoy+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.aquaflorya.com/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="aquaflorya">&#8634; Put it back on the list</button>
 </article>
 </section><section class="day">
   <header class="dayhead"><div><h2>Thu 31 Dec</h2><p class="dtitle">Local morning, New Year afternoon</p></div>
   <p class="dsub">Rahmi Koç is closed today; book dinner in advance</p></header>
-  <article class="card" data-tags="indoor day1 day4">
-  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span></div>
+  <article class="card" data-id="buzadasi" data-tags="indoor day1 day4">
+  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span>
+    <button class="scratch" data-scratch="buzadasi" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Veliefendi, Zeytinburnu · 40-min sessions, skates included</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   <p class="why">Morning — 2.6 km from the hotel — skate, then back for lunch and naps.</p>
@@ -158,8 +197,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Zeytinburnu+Buz+Adasi+Veliefendi+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://buzadasi.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor day4">
-  <div class="top"><h3>Miniatürk</h3><span class="drive">11 km · 16 min</span></div>
+  <button class="undo" data-scratch="buzadasi">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="miniaturk" data-tags="outdoor day4">
+  <div class="top"><h3>Miniatürk</h3><span class="drive">11 km · 16 min</span>
+    <button class="scratch" data-scratch="miniaturk" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Sütlüce, Beyoğlu · open-air miniature park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span></div>
   <p class="why">If dry — Miniature Istanbul in 90 minutes, 16 min away.</p>
@@ -168,8 +209,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Miniaturk+Sutluce+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.miniaturk.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="new indoor outdoor day1 day4 day5">
-  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span></div>
+  <button class="undo" data-scratch="miniaturk">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="temaworld" data-tags="new indoor outdoor day1 day4 day5">
+  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span>
+    <button class="scratch" data-scratch="temaworld" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Atakent, Küçükçekmece · free entry · 10:00–23:00 (outdoor rides from 14:00 weekdays)</p>
   <div class="tags"><span class="t t-new">New find</span><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   <p class="why">Afternoon — Tema World Winter Magic: ice rink, New Year market, rides from 14:00.</p>
@@ -178,12 +221,14 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tema+World+Atakent+Kucukcekmece+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.temaworld.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="temaworld">&#8634; Put it back on the list</button>
 </article>
 </section><section class="day">
   <header class="dayhead"><div><h2>Fri 1 Jan</h2><p class="dtitle">Nothing that closes</p></div>
   <p class="dsub">Most museums shut on 1 January — stay near the hotel if you fly out</p></header>
-  <article class="card" data-tags="new indoor outdoor day1 day4 day5">
-  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span></div>
+  <article class="card" data-id="temaworld" data-tags="new indoor outdoor day1 day4 day5">
+  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span>
+    <button class="scratch" data-scratch="temaworld" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Atakent, Küçükçekmece · free entry · 10:00–23:00 (outdoor rides from 14:00 weekdays)</p>
   <div class="tags"><span class="t t-new">New find</span><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   <p class="why">Any time — Open 10:00–23:00, every day of the year.</p>
@@ -192,33 +237,39 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tema+World+Atakent+Kucukcekmece+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.temaworld.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor done day5">
-  <div class="top"><h3>Nickelodeon Play! Tersane</h3><span class="drive">10.5 km · 14 min</span></div>
+  <button class="undo" data-scratch="temaworld">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="nickelodeon" data-tags="indoor done day5">
+  <div class="top"><h3>Nickelodeon Play! Tersane</h3><span class="drive">10.5 km · 14 min</span>
+    <button class="scratch" data-scratch="nickelodeon" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Kasımpaşa, Beyoğlu · 12:00–20:00 weekdays, 11:00–22:00 weekends</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span></div>
   <p class="why">12:00–20:00 — Indoor theme park, 14 min away, if you want one last easy win.</p>
   <p class="blurb">Fully indoor theme park, ages 3–17. Single entry, all-day wristband. Already visited — good fallback on a wet or closed day.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Nickelodeon+Play+Tersane+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.nickelodeonplayistanbul.com/en" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor done day5">
-  <div class="top"><h3>İstanbul Akvaryum</h3><span class="drive">13.7 km · 15 min</span></div>
+  <button class="undo" data-scratch="nickelodeon">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="akvaryum" data-tags="indoor done day5">
+  <div class="top"><h3>İstanbul Akvaryum</h3><span class="drive">13.7 km · 15 min</span>
+    <button class="scratch" data-scratch="akvaryum" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Florya, Bakırköy · daily 10:00–20:00</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span></div>
   <p class="why">10:00–20:00 — Open on holidays, 15 min away.</p>
   <p class="blurb">17 themed zones, penguins, 1.2 km route, open every day including 1 January. Already visited.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Akvaryum+Florya+Bakirkoy" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.istanbulakvaryum.com/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="akvaryum">&#8634; Put it back on the list</button>
 </article>
 </section></div>
 
 <div id="viewB" class="hidden">
-  <div class="chips"><button class="chip" data-f="all">Everything</button><button class="chip" data-f="indoor">Indoor</button><button class="chip" data-f="outdoor">Outdoor</button><button class="chip" data-f="done">Done</button><button class="chip" data-f="closed">Closed</button></div>
-  <article class="card" data-tags="new indoor outdoor day1 day4 day5">
-  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span></div>
+  <div class="chips"><button class="chip" data-f="all">Everything</button><button class="chip" data-f="indoor">Indoor</button><button class="chip" data-f="outdoor">Outdoor</button><button class="chip" data-f="closed">Closed</button></div>
+  <article class="card" data-id="temaworld" data-tags="new indoor outdoor day1 day4 day5">
+  <div class="top"><h3>Tema World + Winter Magic</h3><span class="drive">20 km · 23 min</span>
+    <button class="scratch" data-scratch="temaworld" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Atakent, Küçükçekmece · free entry · 10:00–23:00 (outdoor rides from 14:00 weekdays)</p>
   <div class="tags"><span class="t t-new">New find</span><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   
@@ -227,8 +278,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tema+World+Atakent+Kucukcekmece+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.temaworld.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day2">
-  <div class="top"><h3>Akasya — Luna Park &amp; KidZania</h3><span class="drive">15 km · 17 min</span></div>
+  <button class="undo" data-scratch="temaworld">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="akasya" data-tags="indoor day2">
+  <div class="top"><h3>Akasya — Luna Park &amp; KidZania</h3><span class="drive">15 km · 17 min</span>
+    <button class="scratch" data-scratch="akasya" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Acıbadem, Üsküdar · 2 km from Emaar Square</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -237,8 +290,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Akasya+AVM+Acibadem+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor outdoor day3">
-  <div class="top"><h3>Aqua Florya &amp; Florya coast</h3><span class="drive">13.5 km · 15 min</span></div>
+  <button class="undo" data-scratch="akasya">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="aquaflorya" data-tags="indoor outdoor day3">
+  <div class="top"><h3>Aqua Florya &amp; Florya coast</h3><span class="drive">13.5 km · 15 min</span>
+    <button class="scratch" data-scratch="aquaflorya" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Florya · mall + seafront</p>
   <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-outdoor">Outdoor</span></div>
   
@@ -247,8 +302,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Aqua+Florya+AVM+Bakirkoy+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.aquaflorya.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day1 day4">
-  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span></div>
+  <button class="undo" data-scratch="aquaflorya">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="buzadasi" data-tags="indoor day1 day4">
+  <div class="top"><h3>Buz Adası ice rink</h3><span class="drive">2.6 km · 5 min</span>
+    <button class="scratch" data-scratch="buzadasi" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Veliefendi, Zeytinburnu · 40-min sessions, skates included</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -257,8 +314,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Zeytinburnu+Buz+Adasi+Veliefendi+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://buzadasi.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day3">
-  <div class="top"><h3>Discovery Museum</h3><span class="drive">29 km · 28 min</span></div>
+  <button class="undo" data-scratch="buzadasi">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="discovery" data-tags="indoor day3">
+  <div class="top"><h3>Discovery Museum</h3><span class="drive">29 km · 28 min</span>
+    <button class="scratch" data-scratch="discovery" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Prestige Mall, Bahçeşehir · hands-on discovery play</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -267,8 +326,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Discovery+Museum+Prestige+Mall+Bahcesehir+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor day2">
-  <div class="top"><h3>Emaar Square — Museum of Illusions</h3><span class="drive">17 km · 18 min</span></div>
+  <button class="undo" data-scratch="discovery">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="emaar" data-tags="indoor day2">
+  <div class="top"><h3>Emaar Square — Museum of Illusions</h3><span class="drive">17 km · 18 min</span>
+    <button class="scratch" data-scratch="emaar" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Ünalan, Üsküdar · mall 10:00–22:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -277,8 +338,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Emaar+Square+Mall+Unalan+Uskudar+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.emaarsquaremall.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Emirgan Park</h3><span class="drive">24 km · 28 min</span></div>
+  <button class="undo" data-scratch="emaar">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="emirgan" data-tags="outdoor far">
+  <div class="top"><h3>Emirgan Park</h3><span class="drive">24 km · 28 min</span>
+    <button class="scratch" data-scratch="emirgan" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Sarıyer · big wooded park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -287,8 +350,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Emirgan+Korusu+Sariyer+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Forest Kemerburgaz</h3><span class="drive">29 km · 35 min</span></div>
+  <button class="undo" data-scratch="emirgan">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="forest" data-tags="outdoor far">
+  <div class="top"><h3>Forest Kemerburgaz</h3><span class="drive">29 km · 35 min</span>
+    <button class="scratch" data-scratch="forest" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Kemerburgaz, Eyüpsultan · adventure park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -297,8 +362,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kemerburgaz+Kent+Ormani+Eyup+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Galataport</h3><span class="drive">? · ~4 km</span></div>
+  <button class="undo" data-scratch="forest">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="galataport" data-tags="outdoor far">
+  <div class="top"><h3>Galataport</h3><span class="drive">? · ~4 km</span>
+    <button class="scratch" data-scratch="galataport" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Karaköy · waterfront, partly covered</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -307,8 +374,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Galataport+Karakoy+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://galataport.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day2 day5">
-  <div class="top"><h3>Istanbul Toy Museum</h3><span class="drive">18 km · 20 min</span></div>
+  <button class="undo" data-scratch="galataport">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="oyuncak" data-tags="indoor day2 day5">
+  <div class="top"><h3>Istanbul Toy Museum</h3><span class="drive">18 km · 20 min</span>
+    <button class="scratch" data-scratch="oyuncak" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Göztepe, Kadıköy · closed Mondays · 10:00–18:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -317,8 +386,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Oyuncak+Muzesi+Goztepe+Kadikoy" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://istanbuloyuncakmuzesi.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor day2">
-  <div class="top"><h3>KidZania Istanbul</h3><span class="drive">15 km · 17 min</span></div>
+  <button class="undo" data-scratch="oyuncak">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="kidzania" data-tags="indoor day2">
+  <div class="top"><h3>KidZania Istanbul</h3><span class="drive">15 km · 17 min</span>
+    <button class="scratch" data-scratch="kidzania" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Inside Akasya, Acıbadem · designed for 4–14</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -327,8 +398,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=KidZania+Istanbul+Akasya+Acibadem" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://istanbul.kidzania.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="closed">
-  <div class="top"><h3>Legoland / SEA LIFE, Forum Istanbul</h3><span class="drive">—</span></div>
+  <button class="undo" data-scratch="kidzania">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="legoland" data-tags="closed">
+  <div class="top"><h3>Legoland / SEA LIFE, Forum Istanbul</h3><span class="drive">—</span>
+    <button class="scratch" data-scratch="legoland" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Bayrampaşa</p>
   <div class="tags"><span class="t t-closed">Closed</span></div>
   
@@ -337,18 +410,22 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Forum+Istanbul+Bayrampasa" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor done">
-  <div class="top"><h3>Mall of Istanbul / MOİ Sahne</h3><span class="drive">14 km · 20 min</span></div>
+  <button class="undo" data-scratch="legoland">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="moi" data-tags="indoor done">
+  <div class="top"><h3>Mall of Istanbul / MOİ Sahne</h3><span class="drive">14 km · 20 min</span>
+    <button class="scratch" data-scratch="moi" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Başakşehir · mall 10:00–22:00, Fri–Sat to 22:30</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span></div>
   
   <p class="blurb">Where your show was — 500 stores, MOİPark indoor rides, cinema. The MOİ Sahne theatre is on floor 3.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mall+of+Istanbul+Basaksehir" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.mallofistanbul.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor day4">
-  <div class="top"><h3>Miniatürk</h3><span class="drive">11 km · 16 min</span></div>
+  <button class="undo" data-scratch="moi">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="miniaturk" data-tags="outdoor day4">
+  <div class="top"><h3>Miniatürk</h3><span class="drive">11 km · 16 min</span>
+    <button class="scratch" data-scratch="miniaturk" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Sütlüce, Beyoğlu · open-air miniature park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span></div>
   
@@ -357,18 +434,22 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Miniaturk+Sutluce+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.miniaturk.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor done day5">
-  <div class="top"><h3>Nickelodeon Play! Tersane</h3><span class="drive">10.5 km · 14 min</span></div>
+  <button class="undo" data-scratch="miniaturk">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="nickelodeon" data-tags="indoor done day5">
+  <div class="top"><h3>Nickelodeon Play! Tersane</h3><span class="drive">10.5 km · 14 min</span>
+    <button class="scratch" data-scratch="nickelodeon" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Kasımpaşa, Beyoğlu · 12:00–20:00 weekdays, 11:00–22:00 weekends</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span></div>
   
   <p class="blurb">Fully indoor theme park, ages 3–17. Single entry, all-day wristband. Already visited — good fallback on a wet or closed day.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Nickelodeon+Play+Tersane+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.nickelodeonplayistanbul.com/en" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Park Ada</h3><span class="drive">13.4 km · 15 min</span></div>
+  <button class="undo" data-scratch="nickelodeon">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="parkada" data-tags="outdoor far">
+  <div class="top"><h3>Park Ada</h3><span class="drive">13.4 km · 15 min</span>
+    <button class="scratch" data-scratch="parkada" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Yıldırım Mah., Bayrampaşa · open-air park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -377,8 +458,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Park+Ada+Bayrampasa+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     
   </div>
-</article><article class="card" data-tags="indoor day3">
-  <div class="top"><h3>Pelit Chocolate Museum</h3><span class="drive">15 km · 20 min</span></div>
+  <button class="undo" data-scratch="parkada">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="pelit" data-tags="indoor day3">
+  <div class="top"><h3>Pelit Chocolate Museum</h3><span class="drive">15 km · 20 min</span>
+    <button class="scratch" data-scratch="pelit" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Koza Mah., Esenyurt · daily 10:00–17:00</p>
   <div class="tags"><span class="t t-indoor">Indoor</span></div>
   
@@ -387,28 +470,34 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pelit+Cikolata+Muzesi+Esenyurt+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://pelitcikolatamuse.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor done closed31">
-  <div class="top"><h3>Rahmi M. Koç Museum</h3><span class="drive">10 km · 15 min</span></div>
+  <button class="undo" data-scratch="pelit">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="rmk" data-tags="indoor done closed31">
+  <div class="top"><h3>Rahmi M. Koç Museum</h3><span class="drive">10 km · 15 min</span>
+    <button class="scratch" data-scratch="rmk" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Hasköy · Tue–Sun · closed 31 Dec &amp; 1 Jan</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span><span class="t t-closed31">Closes 31 Dec – 1 Jan</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span><span class="t t-closed31">Closes 31 Dec – 1 Jan</span></div>
   
   <p class="blurb">Trains, cars, planes and a real submarine, lots of it hands-on. Already visited — and it&#x27;s closed on both 31 Dec and 1 Jan.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rahmi+M.+Koc+Muzesi+Haskoy+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://rmk-museum.org.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor done">
-  <div class="top"><h3>Tersane İstanbul</h3><span class="drive">10.5 km · 14 min</span></div>
+  <button class="undo" data-scratch="rmk">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="tersane" data-tags="outdoor done">
+  <div class="top"><h3>Tersane İstanbul</h3><span class="drive">10.5 km · 14 min</span>
+    <button class="scratch" data-scratch="tersane" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Kasımpaşa · waterfront district, first 2 h parking free</p>
-  <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-done">Visited</span></div>
   
   <p class="blurb">Newest shopping address in the city (Beymen opened Oct 2026) with the Golden Horn waterfront and Sütiş/Zennup inside. You&#x27;ve been.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tersane+Istanbul+Kasimpasa" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.tersaneistanbul.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor far">
-  <div class="top"><h3>Vadistanbul</h3><span class="drive">19.7 km · 24 min</span></div>
+  <button class="undo" data-scratch="tersane">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="vadistanbul" data-tags="indoor far">
+  <div class="top"><h3>Vadistanbul</h3><span class="drive">19.7 km · 24 min</span>
+    <button class="scratch" data-scratch="vadistanbul" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Ayazağa, Sarıyer · big mall + open streets</p>
   <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-far">Far</span></div>
   
@@ -417,8 +506,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Vadistanbul+AVM+Sariyer+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.vadistanbul.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Vialand Theme Park</h3><span class="drive">15 km · 25 min</span></div>
+  <button class="undo" data-scratch="vadistanbul">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="vialand" data-tags="outdoor far">
+  <div class="top"><h3>Vialand Theme Park</h3><span class="drive">15 km · 25 min</span>
+    <button class="scratch" data-scratch="vialand" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Yeşilpınar, Eyüpsultan · outdoor rides</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -427,8 +518,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Vialand+Tema+Park+Eyup+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.vialand.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>Viaport Marina Tuzla</h3><span class="drive">46 km · 41 min</span></div>
+  <button class="undo" data-scratch="vialand">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="viaport" data-tags="outdoor far">
+  <div class="top"><h3>Viaport Marina Tuzla</h3><span class="drive">46 km · 41 min</span>
+    <button class="scratch" data-scratch="viaport" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Tuzla · funfair + Lion Park + water park</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -437,8 +530,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Viaport+Marina+Tuzla+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.viaport.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="outdoor far">
-  <div class="top"><h3>West Istanbul Marina</h3><span class="drive">32 km · 34 min</span></div>
+  <button class="undo" data-scratch="viaport">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="westmarina" data-tags="outdoor far">
+  <div class="top"><h3>West Istanbul Marina</h3><span class="drive">32 km · 34 min</span>
+    <button class="scratch" data-scratch="westmarina" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Beylikdüzü · yachts + seafront restaurants</p>
   <div class="tags"><span class="t t-outdoor">Outdoor</span><span class="t t-far">Far</span></div>
   
@@ -447,8 +542,10 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=West+Istanbul+Marina+Beylikduzu" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.westistanbulmarina.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor far">
-  <div class="top"><h3>Zorlu Center</h3><span class="drive">? · ~8 km</span></div>
+  <button class="undo" data-scratch="westmarina">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="zorlu" data-tags="indoor far">
+  <div class="top"><h3>Zorlu Center</h3><span class="drive">? · ~8 km</span>
+    <button class="scratch" data-scratch="zorlu" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Levazım, Beşiktaş · playground + food hall</p>
   <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-far">Far</span></div>
   
@@ -457,18 +554,22 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Zorlu+Center+Besiktas+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.zorlucenter.com.tr/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor done day5">
-  <div class="top"><h3>İstanbul Akvaryum</h3><span class="drive">13.7 km · 15 min</span></div>
+  <button class="undo" data-scratch="zorlu">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="akvaryum" data-tags="indoor done day5">
+  <div class="top"><h3>İstanbul Akvaryum</h3><span class="drive">13.7 km · 15 min</span>
+    <button class="scratch" data-scratch="akvaryum" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Florya, Bakırköy · daily 10:00–20:00</p>
-  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Already done</span></div>
+  <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-done">Visited</span></div>
   
   <p class="blurb">17 themed zones, penguins, 1.2 km route, open every day including 1 January. Already visited.</p>
   <div class="actions">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Akvaryum+Florya+Bakirkoy" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.istanbulakvaryum.com/" target="_blank" rel="noopener">Website</a>
   </div>
-</article><article class="card" data-tags="indoor far">
-  <div class="top"><h3>İstanbul Dolphinarium</h3><span class="drive">13.5 km · 15 min</span></div>
+  <button class="undo" data-scratch="akvaryum">&#8634; Put it back on the list</button>
+</article><article class="card" data-id="dolphinarium" data-tags="indoor far">
+  <div class="top"><h3>İstanbul Dolphinarium</h3><span class="drive">13.5 km · 15 min</span>
+    <button class="scratch" data-scratch="dolphinarium" aria-label="Mark visited">&#10003;</button></div>
   <p class="note">Florya · dolphin shows</p>
   <div class="tags"><span class="t t-indoor">Indoor</span><span class="t t-far">Far</span></div>
   
@@ -477,6 +578,7 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Dolphinarium+Florya" target="_blank" rel="noopener">Open in Maps</a>
     <a class="btn ghost" href="https://www.istanbuldolphinarium.com/" target="_blank" rel="noopener">Website</a>
   </div>
+  <button class="undo" data-scratch="dolphinarium">&#8634; Put it back on the list</button>
 </article>
 </div>
 
@@ -484,14 +586,51 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:24px;line-
 Sources: the four TikTok lists, plus Tema World, Pelit, Toy Museum and İstanbul AVM own pages.</footer>
 </div>
 <script>
+const KEY='ifp_visited_v2';
+const SEED=['nickelodeon','akvaryum','rmk','moi','tersane'];
+let visited=new Set(SEED), hide=false;
+try{ const s=localStorage.getItem(KEY); if(s) visited=new Set(JSON.parse(s)); }catch(e){}
+const allCards=()=>[...document.querySelectorAll('.card')];
+const countEl=document.getElementById('count');
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify([...visited])); }catch(e){} }
+function paint(){
+  allCards().forEach(c=>{
+    const isV=visited.has(c.dataset.id);
+    c.classList.toggle('scratched', isV);
+    c.classList.toggle('hidden', (hide && isV) || c.dataset.filtered==='1');
+  });
+  const total=new Set(allCards().map(c=>c.dataset.id)).size;
+  countEl.innerHTML='<b>'+visited.size+'</b> visited · '+(total-visited.size)+' to go';
+}
+allCards().forEach(c=>{
+  c.querySelectorAll('[data-scratch]').forEach(b=>{
+    b.onclick=(e)=>{
+      e.preventDefault(); e.stopPropagation();
+      const id=c.dataset.id;
+      if(visited.has(id)) visited.delete(id); else visited.add(id);
+      save(); paint();
+      if(navigator.vibrate) navigator.vibrate(10);
+    };
+  });
+});
+document.getElementById('hide').onclick=(e)=>{
+  hide=!hide;
+  e.currentTarget.classList.toggle('on',hide);
+  e.currentTarget.textContent = hide ? 'Visited hidden' : 'Hide visited';
+  paint();
+};
 const a=document.getElementById('viewA'),b=document.getElementById('viewB');
 document.getElementById('segA').onclick=()=>{a.classList.remove('hidden');b.classList.add('hidden');segA.classList.add('on');segB.classList.remove('on');scrollTo({top:0});};
 document.getElementById('segB').onclick=()=>{b.classList.remove('hidden');a.classList.add('hidden');segB.classList.add('on');segA.classList.remove('on');scrollTo({top:0});};
-const chips=[...document.querySelectorAll('.chip')],cards=[...b.querySelectorAll('.card')];
+const chips=[...document.querySelectorAll('.chip')];
 chips[0].classList.add('on');
 chips.forEach(c=>c.onclick=()=>{
   chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');
   const f=c.dataset.f;
-  cards.forEach(cd=>{cd.classList.toggle('hidden', f!=='all' && !cd.dataset.tags.split(' ').includes(f));});
+  b.querySelectorAll('.card').forEach(cd=>{
+    cd.dataset.filtered = (f==='all' || cd.dataset.tags.split(' ').includes(f)) ? '' : '1';
+  });
+  paint();
 });
+paint();
 </script></body></html>
